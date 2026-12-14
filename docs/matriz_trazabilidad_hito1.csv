@@ -1,22 +1,22 @@
-Problema_Necesidad,Requisito,Decision_Diseno_Preliminar,Componente_Previsto,Prueba_Prevista,Metrica
-Adquisicion continua de entorno,RF-01,"Camara monocular 320x240 a 30 Hz (25 cm, 35 deg, 78 deg)",rv_description / nodo percepcion,Prueba de flujo continuo 60 s,Frecuencia (Hz) y cuadros perdidos
-Deteccion de limites del carril,RF-02,Preprocesamiento + umbralizacion/morfologia (U2),Modulo detector de lineas,Pruebas en 3 iluminaciones,% de cuadros con lineas validas
-Ubicacion respecto al carril,RF-03,Estimacion de centroide/eje en ROI,Modulo estimador de trayectoria,Recorrido en rectas y curvas,Error lateral (cm / % ancho)
-Cuantificacion de desviacion,RF-04,Diferencia centro de carril vs centro de imagen,Modulo estimador de trayectoria,Desplazamiento lateral controlado,Correlacion con /verdad/odometria
-Mantener vehiculo en pista,RF-05,Control en lazo cerrado (P/PID) sobre /cmd_vel,Nodo controlador (rv_control),10 corridas rectas y curvas,Error lateral medio y tiempo vuelta
-Identificar obstaculo estatico,RF-06,Segmentacion cromatica/contornos en ROI frontal,Modulo detector de obstaculo,>= 10 apariciones en 3 luces,% deteccion (TP) y falsos positivos
-Decidir inicio de evasion,RF-07,Umbral de area/posicion vertical del obstaculo,FSM de navegacion,Aproximacion a 0.15-0.25 m/s,Distancia de disparo (m)
-Rebasar sin salir de pista,RF-08,Maquina de estados finitos (evasion controlada),FSM de navegacion + control,>= 10 maniobras de rebase,% exito sin colision ni salida
-Reidentificar carril normal,RF-09,Condicion visual de retorno (sin temporizador),Percepcion + FSM,>= 10 maniobras de rebase,% transiciones validadas por vision
-Retomar trayectoria normal,RF-10,Transicion suave a seguimiento en lazo cerrado,FSM + controlador,Tramo posterior al obstaculo,Distancia/tiempo de estabilizacion
-Evitar comportamiento erratico,RF-11,Estado de recuperacion/parada segura,FSM de navegacion,Prueba de oclusion de lineas,Tiempo de respuesta segura (s)
-Respaldo experimental reproducible,RF-12,Logger de metricas CSV y rosbag2 MCAP,Nodo registrador de metricas,Todas las corridas del Hito 3,Integridad de registros (100 %)
-Operacion en tiempo real,RNF-01,Resolucion 320x240 y pipeline ligero en CPU,Pipeline completo,Ejecucion continua 60 s,FPS medio y minimo (>= 15 FPS)
-Precision de seguimiento,RNF-02,Geometria camara + ajuste de ganancias control,Percepcion + control,>= 10 recorridos completos,Error lateral medio (<= 5 % / 3 cm)
-Fiabilidad ante obstaculo,RNF-03,Calibracion multi-iluminacion + filtrado ruido,Detector de obstaculo,>= 10 apariciones por luz,Tasa de deteccion (>= 90 %)
-Mantenibilidad del software,RNF-04,Paquetes y nodos ROS 2 desacoplados,rv_perception / rv_control,Revision de arquitectura y codigo,Cumplimiento de interfaces/topicos
-Recalibracion sin recompilar,RNF-05,Parametros externalizados en config/*.yaml,Todos los nodos,Cambio de parametros en caliente,100 % parametros en YAML
-Portabilidad a hardware fisico,RNF-06,Python 3 + OpenCV 4.5 sin dependencia GPU,Workspace ROS 2 completo,Perfilado de CPU en ejecucion,Uso CPU <= 80 % y compatibilidad ROS 2
-Duracion de bateria en Parte 2,RNF-07,Seleccion de bateria con >= 50 % margen,Subsistema de energia (Parte 2),Calculo de consumo / prueba fisica,Autonomia continua (>= 15 min)
-Evidencia estadistica de pruebas,RNF-08,Salida CSV estructurada + rosbag2,Nodo de evaluacion,Analisis post-prueba,Media y desviacion estandar por prueba
-Estabilidad de lazo cerrado,RNF-09,Minimizar copias de imagen y espera activa,Pipeline completo,Medicion de timestamps,Latencia ciclo (<= 50 ms media)
+Problema_Necesidad,Requisito,Decision_Diseno_Seleccionada_Hito2,Componente_Nodo,Prueba_Prevista,Metrica
+Adquisicion continua de entorno,RF-01,"Camara pinhole 25 cm, 35 deg, 78 deg, 320x240 @ 30 Hz + cv_bridge",rv_description / nodo_percepcion,Prueba flujo continuo 60 s,Hz medio y cuadros perdidos
+Deteccion de limites del carril,RF-02,Gauss 5x5 + CLAHE + Otsu acotado + morfologia 3x3/5x5 (U2),nodo_percepcion (Rama A),Pruebas en 3 iluminaciones,% cuadros con bordes validos
+Ubicacion respecto al carril,RF-03,3 franjas ponderadas + respaldo monoborde con ancho pinhole,nodo_percepcion (Rama A),Recorrido en rectas y curvas,Error lateral (cm / % ancho)
+Cuantificacion de desviacion,RF-04,"Error normalizado e(t) en [-1, 1] en /rv/error_lateral",nodo_percepcion,Desplazamiento lateral controlado,Correlacion vs. /verdad/odometria
+Mantener vehiculo en pista,RF-05,PID discreto (derivada filtrada + anti-windup) + v(e) adaptativa,nodo_control_fsm (S1),>= 10 corridas rectas y curvas,Error lateral medio y salidas (0)
+Identificar obstaculo estatico,RF-06,HSV doble rango rojo + morfologia 5x5 (U2) + contornos,nodo_percepcion (Rama B),>= 10 apariciones en 3 luces,% TP (>= 90 %) y % FP (<= 5 %)
+Decidir inicio de evasion,RF-07,Distancia pinhole d_est <= 0.60 m + confirmacion N >= 3 cuadros,nodo_control_fsm (T1),Aproximacion a 0.15-0.25 m/s,Distancia real de disparo (m)
+Rebasar sin salir de pista,RF-08,FSM estados S2-S3 en modo monoborde por corredor de 23.75 cm,nodo_control_fsm (S2-S3),>= 10 maniobras de rebase,% exito sin colision ni salida
+Reidentificar carril normal,RF-09,Condicion visual T3: obstaculo ausente >= 5 cuadros + carril OK,nodo_percepcion + FSM (T3),>= 10 maniobras de rebase,100 % transiciones por vision
+Retomar trayectoria normal,RF-10,Rampa suave r_offset -> 0 en S4 hasta |e| <= 0.08 (>= 5 cuadros),nodo_control_fsm (S4->S1),Tramo 1.0 m post-obstaculo,Error final <= 5 % y tiempo (s)
+Evitar comportamiento erratico,RF-11,Estados S5 (RECUPERACION) y S6 (PARADA_SEGURA) tras >= 4 cuadros,nodo_control_fsm (S5-S6),Prueba de oclusion de lineas,Respuesta segura < 1.0 s
+Respaldo experimental reproducible,RF-12,Logger CSV + rosbag2 (MCAP) aislado de navegacion,nodo_metricas,Todas las corridas Hito 3,Integridad registros (100 %)
+Operacion en tiempo real,RNF-01,Pipeline clasico CPU (< 10 ms/cuadro) a 320x240 px,nodo_percepcion + control,Ejecucion continua 60 s,FPS medio y minimo (>= 15 FPS)
+Precision de seguimiento,RNF-02,Camara 78 deg + 3 franjas + PID con v(e) adaptativa,nodo_percepcion + control,>= 10 vueltas completas,Error medio <= 5 % (<= 3.0 cm)
+Fiabilidad ante obstaculo,RNF-03,HSV inmune a brillo + filtro geometrico area/relacion aspecto,nodo_percepcion (Rama B),>= 10 apariciones por luz,"Sensibilidad >= 90 %, FP <= 5 %"
+Mantenibilidad del software,RNF-04,4 paquetes ROS 2 desacoplados con mensajes estandar,Workspace /rv/ros2_ws,Revision arquitectura y codigo,Cero acoplamiento sensores eval.
+Recalibracion sin recompilar,RNF-05,100 % parametros en config/percepcion.yaml y control.yaml,nodo_percepcion + control,Cambio parametros en YAML,100 % parametros externalizados
+Portabilidad a hardware fisico,RNF-06,"Stack portable Python 3.10 + OpenCV 4.5 en CPU (hardware provisto por la UPS, sin GPU)",Workspace completo,Perfilado CPU en ejecucion,"Uso CPU <= 80 %, sin GPU"
+Duracion de bateria en Parte 2,RNF-07,Base movil 2WD con bateria y regulador dimensionados a la CPU asignada por la UPS (H3),Subsistema energia (Parte 2),Calculo consumo / prueba fisica,Autonomia >= 15 min
+Evidencia estadistica de pruebas,RNF-08,Salida CSV por corrida con calculo de media y dispersion,nodo_metricas,Analisis estadistico Hito 3,Media +- desv. estandar por metrica
+Estabilidad de lazo cerrado,RNF-09,Pipeline ligero sin copias innecesarias + derivada filtrada,nodo_percepcion + control,Diferencia timestamps t_cmd-t_in,Latencia media <= 50 ms

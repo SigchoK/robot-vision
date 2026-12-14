@@ -22,12 +22,12 @@ nodo_control_fsm:
     # Maniobra de rebase en el corredor libre de 23.75 cm (RF-08, RF-09)
     # lado_rebase: "izq" (+offset) o "der" (-offset)
     lado_rebase: "izq"
-    offset_rebase: 0.49
-    rampa_offset_vel: 1.05
-    rampa_retorno_vel: 0.90
+    offset_rebase: 0.56
+    rampa_offset_vel: 1.60
+    rampa_retorno_vel: 1.15
     u_obs_despejado: 0.35
     n_libre_retorno: 4
-    d_holgura_chasis_m: 0.22
+    d_holgura_chasis_m: 0.24
     watchdog_rebase_s: 8.0
 
     # Confirmación visual de reincorporación al eje (RF-10)

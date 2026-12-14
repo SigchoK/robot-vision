@@ -21,9 +21,9 @@ nodo_percepcion:
     min_pixeles_linea: 12
 
     # Detección de obstáculo rojo en espacio HSV + morfología (Unidad 2)
-    hsv_rojo_bajo1: [0, 90, 45]
+    hsv_rojo_bajo1: [0, 90, 20]
     hsv_rojo_alto1: [10, 255, 255]
-    hsv_rojo_bajo2: [170, 90, 45]
+    hsv_rojo_bajo2: [170, 90, 20]
     hsv_rojo_alto2: [180, 255, 255]
     morf_obs: 5
     obs_area_min: 120.0

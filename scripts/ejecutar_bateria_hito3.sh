@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-set -u
-
 source /opt/ros/humble/setup.bash
 source /rv/ros2_ws/install/setup.bash
+set -u
 
 PERC_YAML="/rv/ros2_ws/src/rv_perception/config/percepcion.yaml"
 CTRL_YAML="/rv/ros2_ws/src/rv_control/config/control.yaml"

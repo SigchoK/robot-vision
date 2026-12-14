@@ -8,3 +8,6 @@ __pycache__/
 # Grabaciones pesadas (súbalas a otro lugar si las necesita)
 *.mcap
 *.db3
+
+resultados/bag_*/
+resultados/log_*.txt

@@ -1,0 +1,23 @@
+[INFO] [1797260895.235582822] [nodo_control_fsm]: nodo_control_fsm iniciado (PID Kp=1.5, Ki=0.02, Kd=0.18, lado_rebase=izq)
+[INFO] [1797260897.388087282] [nodo_control_fsm]: FSM: SEGUIMIENTO -> RECUPERACION (pérdida de líneas (4 cuadros))
+[INFO] [1797260897.921379822] [nodo_control_fsm]: FSM: RECUPERACION -> SEGUIMIENTO (líneas reencontradas (lin=2))
+[INFO] [1797260902.088121270] [nodo_control_fsm]: FSM: SEGUIMIENTO -> EVASION (obstáculo d=0.53m, A=1628px²)
+[INFO] [1797260902.721432622] [nodo_control_fsm]: FSM: EVASION -> AVANCE_REBASE (obstáculo despejado (u=+0.36, lin=3))
+[INFO] [1797260907.421409381] [nodo_control_fsm]: FSM: AVANCE_REBASE -> REINCORPORACION (obstáculo superado visualmente (48 cuadros) + holgura 0.22m)
+[INFO] [1797260908.554692378] [nodo_control_fsm]: FSM: REINCORPORACION -> SEGUIMIENTO (eje central recuperado (e=-0.05))
+Traceback (most recent call last):
+  File "/rv/ros2_ws/install/rv_control/lib/rv_control/nodo_control_fsm", line 33, in <module>
+    sys.exit(load_entry_point('rv-control', 'console_scripts', 'nodo_control_fsm')())
+  File "/home/rv/robot-vision/ros2_ws/build/rv_control/rv_control/nodo_control_fsm.py", line 387, in main
+    rclpy.spin(nodo)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

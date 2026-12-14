@@ -1,0 +1,19 @@
+[INFO] [1797260928.382946709] [nodo_control_fsm]: nodo_control_fsm iniciado (PID Kp=1.5, Ki=0.02, Kd=0.18, lado_rebase=izq)
+[INFO] [1797260930.503683788] [nodo_control_fsm]: FSM: SEGUIMIENTO -> RECUPERACION (pérdida de líneas (4 cuadros))
+[INFO] [1797260932.537066843] [nodo_control_fsm]: FSM: RECUPERACION -> PARADA_SEGURA (tiempo máximo de recuperación agotado)
+Traceback (most recent call last):
+  File "/rv/ros2_ws/install/rv_control/lib/rv_control/nodo_control_fsm", line 33, in <module>
+    sys.exit(load_entry_point('rv-control', 'console_scripts', 'nodo_control_fsm')())
+  File "/home/rv/robot-vision/ros2_ws/build/rv_control/rv_control/nodo_control_fsm.py", line 387, in main
+    rclpy.spin(nodo)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

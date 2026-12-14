@@ -1,3 +1,0 @@
-vuelta,duracion_s,err_seg_cm,err_seg_pct,err_recta_cm,err_curva_cm,max_eje_rebase_cm,salidas_pista,colisiones,obs_tp_pct,obs_fp_pct,d_disparo_real_m,rebase_ok,err_post_1m_pct,fps_medio,fps_min,latencia_media_ms
-1,62.65,1.82,3.04,0.95,2.54,15.77,0,0,100.00,0.00,0.669,1,4.70,29.64,22.06,15.28
-2,61.22,1.87,3.12,1.01,2.54,15.81,0,0,100.00,0.00,0.668,1,4.72,29.65,21.95,14.70

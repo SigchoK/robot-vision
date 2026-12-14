@@ -1,0 +1,22 @@
+[INFO] [1797277750.011644755] [nodo_metricas]: nodo_metricas iniciado | escenario=luz_baja | meta=10 vueltas | salida=/rv/resultados
+[INFO] [1797277811.432706406] [nodo_metricas]: [Vuelta 1/10] ErrSeg=1.88cm (3.13%) | Recta=1.04cm Curva=2.53cm | MaxReb=16.65cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=16.6ms
+[INFO] [1797277872.727894579] [nodo_metricas]: [Vuelta 2/10] ErrSeg=1.89cm (3.15%) | Recta=1.05cm Curva=2.54cm | MaxReb=16.70cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=15.6ms
+[INFO] [1797277934.042789420] [nodo_metricas]: [Vuelta 3/10] ErrSeg=1.89cm (3.15%) | Recta=1.06cm Curva=2.54cm | MaxReb=16.68cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=15.9ms
+[INFO] [1797277995.376709864] [nodo_metricas]: [Vuelta 4/10] ErrSeg=1.89cm (3.15%) | Recta=1.06cm Curva=2.54cm | MaxReb=16.71cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=16.2ms
+[INFO] [1797278056.721844330] [nodo_metricas]: [Vuelta 5/10] ErrSeg=1.89cm (3.15%) | Recta=1.06cm Curva=2.53cm | MaxReb=16.68cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.68m | RebOK=1 | FPS=29.6 Lat=15.9ms
+[INFO] [1797278118.069291907] [nodo_metricas]: [Vuelta 6/10] ErrSeg=1.89cm (3.15%) | Recta=1.06cm Curva=2.53cm | MaxReb=16.65cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.68m | RebOK=1 | FPS=29.6 Lat=15.8ms
+[INFO] [1797278179.419304623] [nodo_metricas]: [Vuelta 7/10] ErrSeg=1.89cm (3.16%) | Recta=1.07cm Curva=2.53cm | MaxReb=16.73cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.68m | RebOK=1 | FPS=29.6 Lat=16.3ms
+[INFO] [1797278240.760810060] [nodo_metricas]: [Vuelta 8/10] ErrSeg=1.90cm (3.16%) | Recta=1.07cm Curva=2.54cm | MaxReb=16.68cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=15.9ms
+[INFO] [1797278302.102017235] [nodo_metricas]: [Vuelta 9/10] ErrSeg=1.89cm (3.14%) | Recta=1.05cm Curva=2.53cm | MaxReb=16.64cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=15.6ms
+[INFO] [1797278363.432231802] [nodo_metricas]: [Vuelta 10/10] ErrSeg=1.89cm (3.15%) | Recta=1.06cm Curva=2.54cm | MaxReb=16.67cm | Sal=0 Col=0 | TP=100.0% FP=0.00% | Disp=0.67m | RebOK=1 | FPS=29.6 Lat=15.9ms
+[INFO] [1797278363.433060131] [nodo_metricas]: ============================================================================
+[INFO] [1797278363.433405411] [nodo_metricas]: RESUMEN ESTADÍSTICO (luz_baja, N=10 vueltas)
+[INFO] [1797278363.433685378] [nodo_metricas]:   Error seguimiento : 1.89 ± 0.01 cm (3.15 ± 0.01 % carril)
+[INFO] [1797278363.433963874] [nodo_metricas]:   Recta / Curva     : 1.06 ± 0.01 cm  /  2.53 ± 0.00 cm
+[INFO] [1797278363.434287624] [nodo_metricas]:   Máx eje en rebase : 16.68 ± 0.03 cm (límite < 21.75 cm)
+[INFO] [1797278363.434637474] [nodo_metricas]:   Rebases exitosos  : 10/10 (100.0%) | Salidas=0 | Colisiones=0
+[INFO] [1797278363.435021597] [nodo_metricas]:   Detección obs.    : TP=100.00 ± 0.00% | FP=0.00 ± 0.00%
+[INFO] [1797278363.435455082] [nodo_metricas]:   Disparo real T1   : 0.673 ± 0.003 m | Error a 1 m post-obs: 4.70 ± 0.03%
+[INFO] [1797278363.435776131] [nodo_metricas]:   Rendimiento       : 29.64 ± 0.01 FPS | Latencia=15.97 ± 0.31 ms
+[INFO] [1797278363.436212957] [nodo_metricas]:   CSV guardados     : /rv/resultados/luz_baja_20261214_144909_vueltas.csv
+[INFO] [1797278363.436537206] [nodo_metricas]: ============================================================================

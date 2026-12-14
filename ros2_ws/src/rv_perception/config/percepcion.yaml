@@ -1,0 +1,39 @@
+nodo_percepcion:
+  ros__parameters:
+    # Regiones de interés (filas v en imagen 320x240)
+    roi_carril_y: [55, 145]
+    roi_obs_y: [5, 215]
+
+    # Preprocesamiento y segmentación de líneas (Unidad 2)
+    gauss_kernel: 5
+    gauss_sigma: 1.0
+    clahe_habilitado: true
+    clahe_umbral_brillo: 75.0
+    clahe_clip: 2.0
+    clahe_grid: 4
+    otsu_thresh_min: 130
+    morf_open: 3
+    morf_close: 5
+
+    # Estimación de trayectoria (3 franjas: cercana, media, lejana)
+    pesos_franjas: [0.25, 0.45, 0.30]
+    ancho_carril_px: [291.0, 232.0, 173.0]
+    min_pixeles_linea: 12
+
+    # Detección de obstáculo rojo en espacio HSV + morfología (Unidad 2)
+    hsv_rojo_bajo1: [0, 90, 45]
+    hsv_rojo_alto1: [10, 255, 255]
+    hsv_rojo_bajo2: [170, 90, 45]
+    hsv_rojo_alto2: [180, 255, 255]
+    morf_obs: 5
+    obs_area_min: 120.0
+    obs_ratio_min: 0.45
+    obs_ratio_max: 2.2
+
+    # Modelo pinhole de la cámara diseñada (Hito 1)
+    camara_altura_m: 0.25
+    camara_pitch_deg: 35.0
+    camara_hfov_deg: 78.0
+
+    # Publicación de imagen de depuración
+    publicar_debug: true

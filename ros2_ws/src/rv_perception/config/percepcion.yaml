@@ -1,7 +1,7 @@
 nodo_percepcion:
   ros__parameters:
     # Regiones de interés (filas v en imagen 320x240)
-    roi_carril_y: [55, 145]
+    roi_carril_y: [85, 145]
     roi_obs_y: [5, 215]
 
     # Preprocesamiento y segmentación de líneas (Unidad 2)
@@ -16,8 +16,8 @@ nodo_percepcion:
     morf_close: 5
 
     # Estimación de trayectoria (3 franjas: cercana, media, lejana)
-    pesos_franjas: [0.25, 0.45, 0.30]
-    ancho_carril_px: [291.0, 232.0, 173.0]
+    pesos_franjas: [0.75, 0.20, 0.05]
+    ancho_carril_px: [301.5, 262.2, 222.8]
     min_pixeles_linea: 12
 
     # Detección de obstáculo rojo en espacio HSV + morfología (Unidad 2)

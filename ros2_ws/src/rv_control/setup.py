@@ -20,6 +20,8 @@ setup(
     entry_points={
         "console_scripts": [
             "avance_constante = rv_control.avance_constante:main",
+            "nodo_control_fsm = rv_control.nodo_control_fsm:main",
+            "nodo_metricas = rv_control.nodo_metricas:main",
         ],
     },
 )

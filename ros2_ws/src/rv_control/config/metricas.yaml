@@ -1,0 +1,22 @@
+nodo_metricas:
+  ros__parameters:
+    escenario: "normal"
+    meta_vueltas: 10
+    carpeta_salida: "/rv/resultados"
+
+    # Geometría exacta de rv_gazebo/config/pista.yaml
+    ancho_carril: 0.60
+    ancho_linea: 0.025
+    radio_eje: 1.0
+    longitud_recta: 3.0
+
+    # Dimensiones del vehículo y del obstáculo rojo
+    largo_vehiculo: 0.20
+    ancho_vehiculo: 0.165
+    obs_x: 0.80
+    obs_y: -1.00
+    obs_tamano: 0.10
+
+    # Línea de conteo de vueltas (recta inferior antes del obstáculo)
+    linea_meta_x: -0.90
+    distancia_min_vuelta: 10.0

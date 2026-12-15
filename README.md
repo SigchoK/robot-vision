@@ -81,6 +81,6 @@ python3 /home/rv/robot-vision/scripts/generar_graficas_hito3.py
 
 ## Evidencias y enlaces
 - **Informe consolidado (PDF/DOCX):** `docs/RobotVision_Hito(1,2,3)_Sigcho_Anastacio_Reyes.pdf`
-- **Video demostrativo Hito 2 (Simulacion inicial):** https://youtu.be/4HUqZbwLnZU
+- **Video demostrativo Hito 1 (Simulacion inicial):** https://youtu.be/4HUqZbwLnZU
 - **Video demostrativo Hito 2 (percepción multi-iluminación):** https://youtu.be/pCx8H76y0gY
 - **Video demostrativo final Hito 3 (seguimiento y rebase en normal y luz baja):** https://youtu.be/JfV0gsn1tRw

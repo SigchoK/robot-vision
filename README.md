@@ -80,6 +80,7 @@ python3 /home/rv/robot-vision/scripts/generar_graficas_hito3.py
 - **Oclusión visual (RF-11):** recuperación breve en `0.53 s`; oclusión total en `PARADA_SEGURA` a `2.03 s`.
 
 ## Evidencias y enlaces
-- **Informe consolidado (PDF/DOCX):** `docs/RobotVision_Hito3_Sigcho_Anastacio_Reyes.pdf`
+- **Informe consolidado (PDF/DOCX):** `docs/RobotVision_Hito(1,2,3)_Sigcho_Anastacio_Reyes.pdf`
+- **Video demostrativo Hito 2 (Simulacion inicial):** https://youtu.be/4HUqZbwLnZU
 - **Video demostrativo Hito 2 (percepción multi-iluminación):** https://youtu.be/pCx8H76y0gY
 - **Video demostrativo final Hito 3 (seguimiento y rebase en normal y luz baja):** https://youtu.be/JfV0gsn1tRw
